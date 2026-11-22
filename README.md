@@ -12,6 +12,7 @@ Claude Code と Codex で使う個人用スキル集。
 | `sim-use` | Claude / Codex | iOS Simulator / Android Emulator・実機を操作する |
 | `grilling` | Claude / Codex | 計画・判断・アイデアを設計ツリーで深掘りする |
 | `commit-plan` | Claude / Codex | staged差分をレビューしやすい複数コミットへ分割し、承認後に作成する |
+| `split-implemented-prs` | Claude / Codex | 実装済みの変更を相談しながらサブissueと積み重ね型のPRに分割する |
 | `github-pr` | Claude のみ | ユーザーが決めたレビュー指摘を Claude in Chrome で GitHub PR にインラインコメント投稿する |
 | `issue-dashboard` | 対象外 | 複数リポジトリのアサイン issue を集約・管理する |
 | `multi-pr-review` | Claude のみ | 複数のブランチを git worktree で並列展開し、同時にコードレビューする |
@@ -48,14 +49,14 @@ Codex は既存の `~/.codex/skills/.system` を残したまま、対応スキ�
 ```bash
 mkdir -p ~/.codex/skills
 
-for skill in code-review code-review-learn pr-summary sim-use grilling commit-plan; do
+for skill in code-review code-review-learn pr-summary sim-use grilling commit-plan split-implemented-prs; do
   ln -s ~/Project/my-agent-skills/skills/"$skill" ~/.codex/skills/"$skill"
 done
 ```
 
 リンク先が既に存在する場合は削除・上書きをせず、内容を確認してから対応すること。
 
-以降は Codex を起動するだけで、5スキルをどのプロジェクトからでも使える。
+以降は Codex を起動するだけで、登録したスキルをどのプロジェクトからでも使える。
 
 ### 方法2: 特定のプロジェクトだけで使う
 
@@ -79,11 +80,13 @@ readlink ~/.codex/skills/pr-summary
 readlink ~/.codex/skills/sim-use
 readlink ~/.codex/skills/grilling
 readlink ~/.codex/skills/commit-plan
+readlink ~/.codex/skills/split-implemented-prs
 
-# Codex のリンク削除（対象5スキルのみ）
+# Codex のリンク削除（上記の対象スキルのみ）
 rm ~/.codex/skills/code-review
 rm ~/.codex/skills/pr-summary
 rm ~/.codex/skills/sim-use
 rm ~/.codex/skills/grilling
 rm ~/.codex/skills/commit-plan
+rm ~/.codex/skills/split-implemented-prs
 ```
